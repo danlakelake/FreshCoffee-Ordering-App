@@ -1,5 +1,10 @@
 ---
 import Logo from '@/assets/logo.svg';
+import { CategoriesSchema } from '@/types';
+const url = `http://freshcoffee.local/wp-json/wp/v2/freshcoffee_categories`;
+const res = await fetch(url);
+const json = await res.json();
+console.log(json);
 ---
 
 <aside class="md: w-80 md:h-screen border-r border-gray-200">
