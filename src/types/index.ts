@@ -1,5 +1,4 @@
-import { z } from 'astro:content';
-
+import { z } from 'astro/zod';
 const CategorySchema = z.object({
   id: z.number(),
   name: z.string(),
@@ -10,3 +9,4 @@ const CategorySchema = z.object({
 });
 
 export const CategoriesSchema = z.array(CategorySchema);
+export type Category = z.infer<typeof CategorySchema>;
