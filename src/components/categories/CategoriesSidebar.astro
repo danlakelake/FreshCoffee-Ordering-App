@@ -2,7 +2,7 @@
 import Logo from '@/assets/logo.svg';
 import { CategoriesSchema } from '@/types';
 import CategoryCard from './CategoryCard.astro';
-const url = `http://freshcoffee.local/wp-json/wp/v2/freshcoffee_categories`;
+const url = `${import.meta.env.WORDPRESS_API}/freshcoffee_categories`;
 const res = await fetch(url);
 const json = await res.json();
 const categories = CategoriesSchema.parse(json);
