@@ -1,4 +1,5 @@
 ---
+import ShowOrderButton from '../order/ShowOrderButton';
 import ProductCard from '@/components/products/ProductCard.astro';
 import { ProductsSchema } from '@/types';
 const { category } = Astro.params;
@@ -8,7 +9,10 @@ const json = await res.json();
 const products = ProductsSchema.parse(json);
 ---
 
-<div></div>
+<div class="flex justify-between items-center">
+  <h1 class="text-2xl my-10">Elige y Personaliza tu Pedido a continuación</h1>
+  <ShowOrderButton client:only="react" />
+</div>
 
 <div
   class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 items-stretch"
